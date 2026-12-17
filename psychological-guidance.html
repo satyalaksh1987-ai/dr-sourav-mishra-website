@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore personal guidance, stress management education and personal development through sociological and psychological perspectives with Dr Sourav Mishra.">
+<title>The Psychology of Everyday Life | Dr Sourav Mishra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --navy:#17283b;
+ --burgundy:#873e50;
+ --cream:#f8f6f1;
+ --muted:#687582;
+ --line:#e3ded7;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--cream);color:var(--navy);
+ font-family:'DM Sans',sans-serif;line-height:1.7;
+}
+a{color:inherit}
+header{
+ position:sticky;top:0;z-index:10;background:#fff;
+ padding:15px 6%;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid var(--line);
+}
+.brand{font-weight:700;font-size:13px;letter-spacing:1px}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-size:12px}
+nav a:hover{color:var(--burgundy)}
+.menu{display:none;background:none;border:0;font-size:25px}
+.hero{
+ background:var(--navy);color:white;padding:90px 8% 65px;
+}
+.hero-inner{
+ max-width:1150px;margin:auto;display:grid;
+ grid-template-columns:1.3fr .7fr;gap:45px;align-items:center;
+}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#e0a6ae}
+h1{font-size:clamp(43px,6vw,76px);line-height:1.05;margin:25px 0}
+h1 em,.accent{font-family:'Playfair Display',serif;color:#e0a6ae}
+.subtitle{font-size:21px;color:#e6e9ed}
+.hero p{color:#c7d0d9;max-width:650px;font-size:14px}
+.hero-photo{
+ width:100%;max-width:350px;aspect-ratio:4/5;
+ object-fit:cover;object-position:center 25%;
+ border:7px solid rgba(255,255,255,.12);
+}
+.hero-caption{font-size:10px;letter-spacing:2px;color:#c7d0d9}
+.section{padding:80px 8%}
+.wrap{max-width:1150px;margin:auto}
+.section-label{
+ color:var(--burgundy);font-size:10px;
+ letter-spacing:2px;margin-bottom:15px;font-weight:700
+}
+h2{
+ font-size:clamp(32px,4vw,48px);line-height:1.2;
+ margin:0 0 18px;letter-spacing:-1.5px
+}
+.intro{max-width:750px;color:var(--muted);font-size:14px}
+.areas{background:#eeefeb}
+.cards{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ margin-top:35px;border-top:1px solid #d4d8d3;
+ border-left:1px solid #d4d8d3;
+}
+.card{
+ padding:25px;border-right:1px solid #d4d8d3;
+ border-bottom:1px solid #d4d8d3;
+ background:rgba(255,255,255,.25);
+}
+.card small{color:var(--burgundy);font-size:11px}
+.card h3{font-size:18px;margin:12px 0 7px}
+.card p{font-size:12px;color:var(--muted);margin:0}
+.signature{background:#fff}
+.signature-grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:40px;margin-top:35px
+}
+.signature-box{
+ background:var(--navy);color:white;padding:35px;
+}
+.signature-box p{color:#c7d0d9;font-size:13px}
+.concepts{
+ display:grid;grid-template-columns:1fr 1fr;gap:18px
+}
+.concept{border-bottom:1px solid var(--line);padding-bottom:14px}
+.concept h3{font-size:15px;margin:5px 0}
+.concept p{font-size:11px;color:var(--muted);margin:0}
+.about{background:#e9edef}
+.about-grid{
+ display:grid;grid-template-columns:.7fr 1.3fr;
+ gap:55px;align-items:start;margin-top:35px
+}
+.portrait{
+ width:100%;max-width:370px;aspect-ratio:4/5;
+ object-fit:cover;object-position:center 25%;
+}
+.about-copy p{font-size:13px;color:#536271}
+.about-copy .lead{font-size:18px;color:var(--navy)}
+.qualification{
+ margin-top:25px;border-top:1px solid #cbd2d6;padding-top:20px
+}
+.qualification li{font-size:12px;margin-bottom:9px;color:#536271}
+.note{font-size:11px!important;color:#78838b!important}
+.process{background:var(--navy);color:white}
+.process .intro{color:#c7d0d9}
+.steps{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ margin-top:35px;border-top:1px solid #506073;
+}
+.step{padding:22px 15px;border-bottom:1px solid #506073}
+.step h3{font-size:16px}
+.step p{font-size:11px;color:#c7d0d9}
+.step small{color:#e0a6ae}
+.contact{background:#f0ece6}
+.contact-box{
+ background:white;padding:35px;margin-top:30px;
+ border:1px solid var(--line)
+}
+.contact-box p{font-size:13px;color:var(--muted)}
+.disclaimer{font-size:11px;color:#78838b;margin-top:25px}
+footer{
+ background:var(--navy);color:#c7d0d9;
+ padding:25px 8%;font-size:10px;
+ display:flex;justify-content:space-between;gap:15px
+}
+footer a{color:#e0a6ae;text-decoration:none}
+@media(max-width:760px){
+ header{padding:14px 5%}
+ .menu{display:block}
+ nav{
+ display:none;position:absolute;top:55px;left:0;right:0;
+ background:white;padding:20px;flex-direction:column;
+ align-items:flex-start;border-bottom:1px solid var(--line)
+ }
+ nav.open{display:flex}
+ .hero{padding:55px 7%}
+ .hero-inner{grid-template-columns:1fr}
+ .hero-photo{max-width:280px}
+ .section{padding:60px 7%}
+ .cards,.signature-grid,.about-grid,.steps{grid-template-columns:1fr}
+ .concepts{grid-template-columns:1fr 1fr}
+ footer{flex-direction:column}
+}
+@media(max-width:400px){
+ .concepts{grid-template-columns:1fr}
+ .card{padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="brand">DR. SOURAV MISHRA</div>
+ <button class="menu" aria-label="Toggle menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="#areas">Areas of Guidance</a>
+  <a href="#approach">My Approach</a>
+  <a href="#about">About</a>
+  <a href="#contact">Enquiries</a>
+ </nav>
+</header>
+
+<main>
+
+<section class="hero">
+ <div class="hero-inner">
+  <div>
+   <div class="eyebrow">PERSONAL REFLECTION · SOCIAL CONTEXT · EVERYDAY LIFE</div>
+   <h1>The Psychology<br>of <em>Everyday Life.</em></h1>
+   <div class="subtitle">Personal Guidance, Counselling & Development</div>
+   <p>Life does not always go according to our expectations. Sometimes relationships, family responsibilities, career uncertainty or the pressure to meet social expectations leave us with more questions than answers.</p>
+   <p>This is a space to pause, reflect and look at everyday experiences with a little more clarity.</p>
+   <div class="hero-caption">DR. SOURAV MISHRA · PhD IN SOCIOLOGY</div>
+  </div>
+  <div>
+   <img class="hero-photo" src="profile.jpg" alt="Dr Sourav Mishra">
+  </div>
+ </div>
+</section>
+
+<section class="section areas" id="areas">
+ <div class="wrap">
+  <div class="section-label">01 / AREAS OF GUIDANCE</div>
+  <h2>Different lives. Different challenges.<br><span class="accent">Room to think things through.</span></h2>
+  <p class="intro">Everyone experiences life differently. Our challenges are influenced by our personalities, relationships, circumstances and the society in which we live. These are the themes explored through this educational and non-clinical guidance platform.</p>
+
+  <div class="cards">
+   <article class="card">
+    <small>01</small>
+    <h3>Self-Understanding & Self-Esteem</h3>
+    <p>How we see ourselves, where our sense of worth comes from, and why other people's opinions sometimes carry so much weight.</p>
+   </article>
+   <article class="card">
+    <small>02</small>
+    <h3>Stress Management & Emotional Awareness</h3>
+    <p>Recognising everyday sources of stress, understanding emotional responses and learning general coping practices.</p>
+   </article>
+   <article class="card">
+    <small>03</small>
+    <h3>Motivation & Personal Development</h3>
+    <p>Procrastination, discipline, realistic goals, confidence and staying consistent when life gets complicated.</p>
+   </article>
+   <article class="card">
+    <small>04</small>
+    <h3>Interpersonal & Family Relationships</h3>
+    <p>Communication, expectations, misunderstandings, family roles and the importance of respectful boundaries.</p>
+   </article>
+   <article class="card">
+    <small>05</small>
+    <h3>Career & Professional Uncertainty</h3>
+    <p>Career decisions, professional identity, work-related pressures and the personal meaning attached to employment.</p>
+   </article>
+   <article class="card">
+    <small>06</small>
+    <h3>Academic Pressure & Student Development</h3>
+    <p>Study motivation, examination pressure, academic confidence and the transition from education to employment.</p>
+   </article>
+   <article class="card">
+    <small>07</small>
+    <h3>Social Comparison & Social Expectations</h3>
+    <p>Why we measure our lives against others, and how reference groups and societal expectations shape self-perception.</p>
+   </article>
+   <article class="card">
+    <small>08</small>
+    <h3>Life Transitions & Personal Adjustment</h3>
+    <p>Changing responsibilities, relationships, professional setbacks and adjustment to unexpected circumstances.</p>
+   </article>
+   <article class="card">
+    <small>09</small>
+    <h3>Digital Well-being & Social Media</h3>
+    <p>Online comparison, digital habits, self-image, social validation and the influence of social platforms on everyday life.</p>
+   </article>
+   <article class="card">
+    <small>10</small>
+    <h3>Personal Reflection & Life Direction</h3>
+    <p>Personal values, priorities, decisions and the questions that arise when the direction of life feels unclear.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section signature" id="approach">
+ <div class="wrap">
+  <div class="section-label">02 / MY APPROACH</div>
+  <h2>Understanding the Self<br><span class="accent">Through Society.</span></h2>
+  <p class="intro">Our personal experiences do not develop in isolation. Family, education, relationships, social expectations and opportunities influence how we understand ourselves and the choices before us.</p>
+
+  <div class="signature-grid">
+   <div class="signature-box">
+    <div class="eyebrow">A SOCIOLOGICAL PERSPECTIVE</div>
+    <h2>The individual is part of a much larger social world.</h2>
+    <p>A difficulty that looks purely personal may also have a family, economic, cultural or institutional context. Looking at both the person and their circumstances can help us ask better questions.</p>
+   </div>
+   <div class="concepts">
+    <div class="concept"><small>01 · IDENTITY</small><h3>Social Construction of Reality</h3><p>How shared meanings and everyday interactions shape what we take to be real.</p></div>
+    <div class="concept"><small>02 · COMPARISON</small><h3>Reference Groups</h3><p>How the people we compare ourselves with influence aspirations and self-evaluation.</p></div>
+    <div class="concept"><small>03 · SOCIAL ROLES</small><h3>Role Conflict & Role Strain</h3><p>What happens when different responsibilities and expectations pull us in different directions.</p></div>
+    <div class="concept"><small>04 · SOCIAL STRUCTURE</small><h3>Agency and Circumstances</h3><p>How personal choices interact with opportunities, constraints and social conditions.</p></div>
+    <div class="concept"><small>05 · RELATIONSHIPS</small><h3>Family and Socialisation</h3><p>How family environments and learned expectations shape everyday relationships.</p></div>
+    <div class="concept"><small>06 · SELF-PERCEPTION</small><h3>Identity and Recognition</h3><p>How belonging and social feedback influence self-understanding.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section about" id="about">
+ <div class="wrap">
+  <div class="section-label">03 / ABOUT THE PRACTITIONER</div>
+  <div class="about-grid">
+   <div>
+    <img class="portrait" src="profile.jpg" alt="Portrait of Dr Sourav Mishra" loading="lazy">
+    <p class="hero-caption">DR. SOURAV MISHRA · SOCIOLOGIST & INDEPENDENT WRITER</p>
+   </div>
+   <div class="about-copy">
+    <h2>Dr Sourav Mishra</h2>
+    <p class="lead">I am a sociologist, academic writer and independent researcher. My work has always been shaped by an interest in the relationship between society and individual experiences.</p>
+    <p>My academic journey has led me to questions about social relationships, identity, changing expectations and the ways people make sense of their lives.</p>
+    <p>I have a particular interest in the points where sociology and psychology meet: where social pressures, emotional experiences, family relationships and personal choices become part of the same story.</p>
+    <p>Alongside my academic work, I have continued learning about counselling-related subjects and stress management. I am currently pursuing a Postgraduate Diploma in Counselling and Family Therapy through IGNOU, with expected completion around mid-2027.</p>
+    <p>I do not believe that people can be understood through ready-made explanations. Everyone comes with a different background, responsibilities and circumstances. My interest is in listening carefully, asking thoughtful questions and encouraging reflection within the limits of my training.</p>
+
+    <div class="qualification">
+     <div class="section-label">ACADEMIC QUALIFICATIONS & ADDITIONAL TRAINING</div>
+     <ul>
+      <li>PhD in Sociology, Lalit Narayan Mithila University (2021).</li>
+      <li>UGC-NET Qualified in Sociology (2017).</li>
+      <li>Certificate in Counselling & Psychology, Royale Institution (2023), with distinction.</li>
+      <li>Certificate in Stress Management, Royale Institution (2023), with distinction.</li>
+      <li>Postgraduate Diploma in Counselling and Family Therapy, IGNOU (currently pursuing).</li>
+     </ul>
+     <p class="note">The Royale Institution certificates are listed as additional educational training. They are not represented as RCI-recognised qualifications or professional licences. The IGNOU diploma will be updated to completed only after it has been formally awarded.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section process">
+ <div class="wrap">
+  <div class="section-label">04 / HOW IT WORKS</div>
+  <h2>A simple way to<br><span class="accent">begin a conversation.</span></h2>
+  <p class="intro">If the service is suitable for what you are looking for, the first step is a short enquiry. There is no physical visit involved. Any appointment would take place online by prior arrangement.</p>
+  <div class="steps">
+   <div class="step"><small>STEP 01</small><h3>Send an enquiry</h3><p>Briefly describe the kind of non-clinical guidance you are looking for.</p></div>
+   <div class="step"><small>STEP 02</small><h3>Check suitability</h3><p>Your enquiry can be reviewed to see whether it falls within this service's scope.</p></div>
+   <div class="step"><small>STEP 03</small><h3>Agree a time</h3><p>Format, fee, duration and availability will be discussed before booking.</p></div>
+   <div class="step"><small>STEP 04</small><h3>Meet online</h3><p>Join the agreed video call for a structured conversation and reflection.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="section contact" id="contact">
+ <div class="wrap">
+  <div class="section-label">05 / ONLINE ENQUIRIES</div>
+  <h2>Begin with a question.<br><span class="accent">Take it one step at a time.</span></h2>
+  <div class="contact-box">
+   <h3>Would you like to make an enquiry?</h3>
+   <p>You can get in touch through the contact details on my main website to discuss the nature of the proposed educational or personal-development guidance service.</p>
+   <a href="index.html" style="color:#873e50;font-weight:700">Visit the main website →</a>
+  </div>
+  <p class="disclaimer"><strong>Professional boundary:</strong> This platform describes an educational and non-clinical personal-guidance concept. It does not offer clinical psychological assessment, diagnosis, psychotherapy, treatment of mental disorders or psychiatric care. It is not a substitute for an appropriately qualified mental-health professional. People requiring clinical assessment or treatment should approach a suitably qualified professional. No crisis or emergency support is provided through this website.</p>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <span>© 2026 DR. SOURAV MISHRA</span>
+ <span>THE PSYCHOLOGY OF EVERYDAY LIFE</span>
+ <span><a href="privacy-policy.html">Privacy</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="index.html">Home</a></span>
+</footer>
+
+</body>
+</html>
