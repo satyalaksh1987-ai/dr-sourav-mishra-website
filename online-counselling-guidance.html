@@ -61,9 +61,9 @@
 <div class="section-kicker"><span>02 / HOW IT WORKS</span><span class="line"></span><span>A SIMPLE ENQUIRY PROCESS</span></div>
 <h2>Start with a <em>conversation.</em></h2>
 <div class="guidance-steps">
-<div class="guidance-step"><b>STEP 01</b><h3>Send an enquiry</h3><p>Write a brief email describing the general area you would like to discuss. Please do not include highly personal or sensitive details.</p></div>
-<div class="guidance-step"><b>STEP 02</b><h3>Clarify the scope</h3><p>I will respond to explain whether the topic is within the limited, non-clinical support and guidance I can offer, along with practical details.</p></div>
-<div class="guidance-step"><b>STEP 03</b><h3>Decide whether to proceed</h3><p>If the scope, availability and format are suitable, we can discuss the next steps. There is no obligation to book a conversation.</p></div>
+<div class="guidance-step"><b>STEP 01</b><h3>Send a free enquiry</h3><p>Choose a general topic and share your preferred availability. Do not include intimate or sensitive personal details.</p></div>
+<div class="guidance-step"><b>STEP 02</b><h3>Confirm suitability and timing</h3><p>I will reply personally to clarify the scope, available slot, session format and any fee before you make a decision.</p></div>
+<div class="guidance-step"><b>STEP 03</b><h3>Meet online if confirmed</h3><p>For suitable enquiries, a private Google Meet link will be shared after the appointment is mutually confirmed. No payment is collected through this enquiry form.</p></div>
 </div>
 </section>
 <section class="guidance-wrap">
@@ -83,15 +83,52 @@
 </ul>
 </div>
 </section>
-<section class="guidance-wrap guidance-contact">
-<div class="section-kicker"><span>04 / ENQUIRIES</span><span class="line"></span><span>ASK ABOUT AVAILABILITY</span></div>
-<h2>If this kind of conversation may be useful, <em>write to me.</em></h2>
+<section class="guidance-wrap guidance-contact" id="booking">
+<div class="section-kicker"><span>04 / APPOINTMENT ENQUIRY</span><span class="line"></span><span>NO PAYMENT AT THIS STAGE</span></div>
+<h2>Request an online <em>conversation.</em></h2>
 <div class="guidance-contact-panel">
-<p>Send a brief email with the subject “Online Support & Guidance Enquiry”. Mention the general topic you would like to discuss and your preferred way and time for a reply. Availability, format and any applicable fee will be clarified before you decide whether to proceed.</p>
-<a class="button button-dark" href="mailto:Satyalaksh1987@gmail.com?subject=Online%20Support%20%26%20Guidance%20Enquiry">Send an email enquiry ↗</a>
-<p class="guidance-disclaimer">This page is informational and does not advertise a regulated clinical service. No appointment, fee or ongoing support arrangement is confirmed by sending an email. Please use the website disclaimer for general terms.</p>
+<p>Use this free enquiry form to ask about a 30–45 minute online conversation. Submitting it opens your email app with the details you provide. It does not automatically book an appointment.</p>
+<form class="guidance-form" id="guidance-enquiry">
+<label for="g-name">Your name</label><input id="g-name" name="name" autocomplete="name" maxlength="80" required>
+<label for="g-email">Your email address</label><input id="g-email" name="email" type="email" autocomplete="email" maxlength="120" required>
+<label for="g-topic">What would you like to discuss?</label>
+<select id="g-topic" name="topic" required><option value="">Choose a general area</option><option>Stress and everyday pressure</option><option>Family or relationship concerns</option><option>Self-understanding and personal development</option><option>Academic or career guidance</option><option>Communication and interpersonal concerns</option><option>Other general guidance</option></select>
+<label for="g-time">Preferred day or time (India time)</label><input id="g-time" name="availability" maxlength="120" placeholder="For example, weekday evenings">
+<label for="g-note">Anything else? (optional, keep it general)</label><textarea id="g-note" name="note" maxlength="400" rows="3" placeholder="Please do not include medical history or sensitive personal details."></textarea>
+<label class="guidance-consent"><input type="checkbox" id="g-consent" required><span>I understand this is a free enquiry only, not a confirmed appointment or clinical service. I agree to be contacted by email about this request.</span></label>
+<button class="button button-dark" type="submit">Prepare my enquiry email ↗</button>
+<p class="guidance-form-status" id="guidance-form-status" role="status" aria-live="polite">Your email app will open with your enquiry. Review it and press Send.</p>
+</form>
+<div class="guidance-payment-note"><strong>What happens next?</strong><p>I will review the enquiry and reply about suitability, availability and any applicable fee. If we both agree to proceed, the online meeting will take place through a private Google Meet link. Any payment details, including UPI where applicable, will be shared directly after confirmation. No online payment is taken on this page.</p></div>
+<p class="guidance-disclaimer">Please do not use this form for emergencies, crisis support, diagnosis or treatment. Avoid sharing confidential or highly sensitive information by email. An enquiry does not create a counsellor-client or therapist-client relationship.</p>
 </div>
 </section>
+<script>
+(function(){
+ const form=document.getElementById('guidance-enquiry');
+ if(!form)return;
+ form.addEventListener('submit',function(event){
+  event.preventDefault();
+  if(!form.reportValidity())return;
+  const data=new FormData(form);
+  const subject='Online Support & Guidance Enquiry';
+  const body=[
+   'Online Support & Guidance - Appointment Enquiry',
+   '',
+   'Name: '+data.get('name'),
+   'Email: '+data.get('email'),
+   'General topic: '+data.get('topic'),
+   'Preferred availability: '+(data.get('availability')||'Not specified'),
+   'Additional note: '+(data.get('note')||'None'),
+   '',
+   'I understand this is an enquiry only and not a confirmed appointment.'
+  ].join('\\n');
+  const url='mailto:Satyalak1987@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  document.getElementById('guidance-form-status').textContent='Your email app should open now. Please review the message and press Send to submit your enquiry.';
+  window.location.href=url;
+ });
+})();
+</script>
 </main>
 <script src="script.js" defer></script>
 </body>
