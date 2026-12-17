@@ -157,3 +157,13 @@
 
 /* Ensure the reading assistant can actually close: author display:flex must not override the hidden attribute. */
 .assistant-panel[hidden]{display:none!important}
+
+
+/* Reading experience and accessibility refinements */
+:focus-visible{outline:3px solid #d66b78;outline-offset:3px}
+.reading-progress{position:fixed;inset:0 0 auto;height:3px;background:rgba(214,107,120,.16);z-index:1000;pointer-events:none}
+.reading-progress span{display:block;width:0;height:100%;background:#d66b78;transform-origin:left center}
+.article-action{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:11px 15px;border:1px solid #b9c3cc;background:transparent;color:#172333;font:500 11px 'DM Sans',sans-serif;cursor:pointer}
+.article-action:hover{border-color:#b85d6b;color:#b85d6b}
+.article-action:disabled{opacity:.65;cursor:default}
+@media print{.topbar,.essay-nav,.article-tools,.reading-progress,.reader-assistant{display:none!important}.essay-hero{background:#fff!important;color:#172333!important;padding:20px 0!important}.essay-hero .eyebrow,.essay-byline,.essay-subtitle{color:#445!important}.essay-hero h1 em{color:#333!important}.article-wrap{padding:20px 0!important}.article-content p{color:#222!important;font-size:11pt!important}.article-content h2,.article-content h3{break-after:avoid}.article-content section{break-inside:avoid}body{background:#fff!important}}

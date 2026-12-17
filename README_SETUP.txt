@@ -16,7 +16,7 @@ FOLDER LAYOUT
 CONFIGURE THE AI ASSISTANT
 1. Create an API key in Google AI Studio: https://aistudio.google.com/apikey
 2. In the hosting platform's server-side environment variables, set GEMINI_API_KEY to that key.
-3. Optionally set GEMINI_MODEL to a model available to your Google AI Studio project. The default is gemini-3.8-flash. The integration uses Google's Interactions API.
+3. Optionally set GEMINI_MODEL to a model available to your Google AI Studio project. The default is gemini-2.5-flash. The integration uses Google's generateContent API.
 4. Never paste the key into index.html or script.js.
 
 CONFIGURE THE NEWSLETTER
@@ -27,7 +27,7 @@ CONFIGURE THE NEWSLETTER
 5. Verify the sender/domain in Brevo before sending campaigns. The website form adds a consenting subscriber to the chosen list; it does not send campaigns automatically.
 
 VERCEL
-The existing Vercel project is configured around static files in src/. Keep api/ at the project root so /api/chat and /api/subscribe can run as serverless functions. Set the four environment variables above in Project Settings > Environment Variables, then redeploy.
+This repository currently keeps index.html, styles.css, script.js and public assets at the repository root, with api/ at the repository root for Vercel serverless functions. Confirm the Vercel project's Root Directory is blank (repository root) before deployment. Set GEMINI_API_KEY and, if using the newsletter, BREVO_API_KEY and BREVO_LIST_ID in Project Settings > Environment Variables, then redeploy.
 
 CLOUDFLARE PAGES
 The package also includes Cloudflare Pages Functions under functions/api/. Deploy the project root with Wrangler/Pages, using wrangler.toml. Add the same environment variables as encrypted secrets/variables in the Cloudflare Pages project.

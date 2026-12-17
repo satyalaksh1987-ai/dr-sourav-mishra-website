@@ -42,3 +42,16 @@ function setAssistant(open){panel.hidden=!open;launcher.setAttribute('aria-expan
 launcher?.addEventListener('click',()=>setAssistant(panel.hidden));closeAssistant?.addEventListener('click',()=>setAssistant(false));
 function addMessage(text,kind='bot'){const el=document.createElement('div');el.className=`assistant-message assistant-${kind}`;el.textContent=text;messagesEl.appendChild(el);messagesEl.scrollTop=messagesEl.scrollHeight;return el}
 assistantForm?.addEventListener('submit',async e=>{e.preventDefault();const message=assistantInput.value.trim();if(!message)return;addMessage(message,'user');assistantInput.value='';sendButton.disabled=true;const pending=addMessage('Thinking…','bot');chatHistory.push({role:'user',text:message});try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:chatHistory.slice(-8)})});const j=await r.json();if(!r.ok)throw new Error(j.error||'The assistant is temporarily unavailable.');pending.textContent=j.reply||'I could not prepare a response. Please try again.';chatHistory.push({role:'assistant',text:pending.textContent})}catch(err){pending.classList.add('assistant-error');pending.textContent=err.message==='AI assistant is not configured yet.'?'The AI assistant is being configured. In the meantime, use Smart Article Search above.':err.message}finally{sendButton.disabled=false;assistantInput.focus()}});
+
+// Reading progress and lightweight article actions on long-form essay pages.
+const articleBody=document.querySelector('.article-content');
+if(articleBody){
+ const progress=document.querySelector('.reading-progress')||document.createElement('div');progress.className='reading-progress';progress.setAttribute('aria-hidden','true');if(!progress.firstElementChild)progress.innerHTML='<span></span>';if(!progress.isConnected)document.body.prepend(progress);
+ const progressFill=progress.firstElementChild;
+ const updateProgress=()=>{const top=articleBody.getBoundingClientRect().top+window.scrollY;const total=articleBody.scrollHeight-window.innerHeight;const value=total>0?Math.min(100,Math.max(0,((window.scrollY-top)/total)*100)):0;progressFill.style.width=value+'%'};
+ window.addEventListener('scroll',updateProgress,{passive:true});window.addEventListener('resize',updateProgress);updateProgress();
+ document.querySelectorAll('.article-tools').forEach(toolbar=>{
+  if(!toolbar.querySelector('[data-copy-article]')){const copy=document.createElement('button');copy.type='button';copy.className='article-action';copy.dataset.copyArticle='true';copy.textContent='Copy article link';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(window.location.href);copy.textContent='Link copied';}catch(error){copy.textContent='Copy unavailable';}copy.disabled=true;window.setTimeout(()=>{copy.disabled=false;copy.textContent='Copy article link'},1800)});toolbar.append(copy)}
+  if(!toolbar.querySelector('[data-print-article]')){const print=document.createElement('button');print.type='button';print.className='article-action';print.dataset.printArticle='true';print.textContent='Print / Save as PDF';print.addEventListener('click',()=>window.print());toolbar.append(print)}
+ });
+}
