@@ -46,6 +46,8 @@ module.exports = async function handler(req, res) {
     }))
     .filter(message => message.parts[0].text);
 
+  while (messages.length && messages[0].role === 'model') messages.shift();
+
   if (!messages.length || !messages.some(message => message.role === 'user')) {
     return res.status(400).json({ error: 'Please enter a question.' });
   }
