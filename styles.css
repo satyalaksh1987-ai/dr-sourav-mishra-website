@@ -206,3 +206,18 @@
 .guidance-breadcrumb{font:9px 'DM Mono';letter-spacing:.1em;color:#91a1b0}
 .guidance-breadcrumb a{color:inherit}
 @media(max-width:720px){.guidance-hero{padding:70px 24px 55px}.guidance-wrap{padding:52px 22px}.guidance-intro{grid-template-columns:1fr;gap:22px}.guidance-grid,.guidance-steps{grid-template-columns:1fr}.guidance-card{min-height:0;padding:23px}.guidance-contact-panel{padding:25px 21px}}
+
+
+/* Appointment enquiry form */
+.guidance-form{display:grid;gap:10px;margin:24px 0 28px}
+.guidance-form>label:not(.guidance-consent){font:600 11px 'DM Sans',sans-serif;color:#34485d;margin-top:8px}
+.guidance-form input:not([type=checkbox]),.guidance-form select,.guidance-form textarea{width:100%;min-height:47px;padding:12px 13px;border:1px solid #cbd2d8;background:#f8f9f8;color:#172333;font:13px 'DM Sans',sans-serif;border-radius:0}
+.guidance-form textarea{resize:vertical}
+.guidance-form input:focus,.guidance-form select:focus,.guidance-form textarea:focus{outline:2px solid #b85d6b;outline-offset:1px}
+.guidance-consent{display:flex;gap:10px;align-items:flex-start;font-size:11px;line-height:1.7;color:#657381;margin:12px 0}
+.guidance-consent input{margin-top:3px;accent-color:#b85d6b}
+.guidance-form .button{justify-content:center;cursor:pointer;border:0}
+.guidance-form-status{font-size:11px;line-height:1.7;color:#657381;margin:4px 0}
+.guidance-payment-note{border-top:1px solid #d7d9d6;padding-top:20px;margin-top:22px}
+.guidance-payment-note strong{font:600 14px Manrope;color:#172333}
+.guidance-payment-note p{font-size:12px;line-height:1.8;color:#657381}
