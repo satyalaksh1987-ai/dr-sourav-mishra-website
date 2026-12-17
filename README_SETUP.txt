@@ -8,9 +8,8 @@ This package preserves the existing homepage, author portrait, AdSense script, b
 - Newsletter subscription form (requires BREVO_API_KEY and BREVO_LIST_ID)
 
 FOLDER LAYOUT
-- src/       Static website files. Keep this folder together.
+- Root files (`index.html`, `styles.css`, `script.js`) and root-level assets: static website files.
 - api/       Vercel serverless endpoints.
-- functions/ Cloudflare Pages Functions endpoints.
 - vercel.json and wrangler.toml contain hosting configuration.
 
 CONFIGURE THE AI ASSISTANT
@@ -30,7 +29,7 @@ VERCEL
 This repository currently keeps index.html, styles.css, script.js and public assets at the repository root, with api/ at the repository root for Vercel serverless functions. Confirm the Vercel project's Root Directory is blank (repository root) before deployment. Set GEMINI_API_KEY and, if using the newsletter, BREVO_API_KEY and BREVO_LIST_ID in Project Settings > Environment Variables, then redeploy.
 
 CLOUDFLARE PAGES
-The package also includes Cloudflare Pages Functions under functions/api/. Deploy the project root with Wrangler/Pages, using wrangler.toml. Add the same environment variables as encrypted secrets/variables in the Cloudflare Pages project.
+A wrangler.toml file is present, but this repository does not currently include Cloudflare Pages Functions under functions/api/. The AI assistant and newsletter endpoints are implemented for Vercel under api/. Do not switch the live domain to Cloudflare Pages until equivalent Cloudflare endpoint adapters have been added and tested.
 
 IMPORTANT HOSTING NOTE
 The connected Vercel team is currently on the Hobby plan. Vercel's published plan guidance says Hobby is for personal, non-commercial use. Because this site uses AdSense and is intended to earn income, review Vercel's terms before continuing to run it commercially on Hobby. Cloudflare Pages is a possible lower-cost alternative: its Free plan documents custom-domain support and Pages Functions, with Functions subject to the Workers Free request quota. Review Cloudflare's current service terms and quotas before moving. Changing the custom domain requires a deliberate DNS/hosting change. This package is prepared for both Vercel and Cloudflare; it does not change DNS or publish anything automatically.
