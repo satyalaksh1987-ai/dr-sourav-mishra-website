@@ -167,3 +167,42 @@
 .article-action:hover{border-color:#b85d6b;color:#b85d6b}
 .article-action:disabled{opacity:.65;cursor:default}
 @media print{.topbar,.essay-nav,.article-tools,.reading-progress,.reader-assistant{display:none!important}.essay-hero{background:#fff!important;color:#172333!important;padding:20px 0!important}.essay-hero .eyebrow,.essay-byline,.essay-subtitle{color:#445!important}.essay-hero h1 em{color:#333!important}.article-wrap{padding:20px 0!important}.article-content p{color:#222!important;font-size:11pt!important}.article-content h2,.article-content h3{break-after:avoid}.article-content section{break-inside:avoid}body{background:#fff!important}}
+
+
+/* Online support and guidance page */
+.guidance-page{background:#f7f7f4;color:#172333}
+.guidance-hero{background:#172333;color:#f7f8f8;padding:92px max(7vw,24px) 72px}
+.guidance-hero-inner{max-width:1120px;margin:auto}
+.guidance-hero .eyebrow{color:#d98a94}
+.guidance-hero h1{font:600 clamp(42px,7vw,78px)/1.02 Manrope,sans-serif;letter-spacing:-.07em;max-width:850px;margin:25px 0}
+.guidance-hero h1 em{font:400 1em Georgia,serif;color:#e58b94}
+.guidance-hero .guidance-lead{max-width:720px;color:#c2cbd3;font:400 clamp(15px,1.8vw,19px)/1.85 'DM Sans',sans-serif}
+.guidance-hero .guidance-meta{font:9px 'DM Mono',monospace;letter-spacing:.12em;color:#91a1b0;margin-top:30px}
+.guidance-wrap{max-width:1120px;margin:auto;padding:68px 24px}
+.guidance-intro{display:grid;grid-template-columns:.7fr 1.3fr;gap:8vw;align-items:start}
+.guidance-intro h2,.guidance-section h2{font:600 clamp(30px,4vw,48px)/1.1 Manrope,sans-serif;letter-spacing:-.06em;margin:0}
+.guidance-intro h2 em,.guidance-section h2 em{font:400 1em Georgia,serif;color:#b85d6b}
+.guidance-copy p{font-size:14px;line-height:1.9;color:#536271;margin:0 0 18px}
+.guidance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #d3d9dc;border-left:1px solid #d3d9dc;margin-top:35px}
+.guidance-card{padding:27px;border-right:1px solid #d3d9dc;border-bottom:1px solid #d3d9dc;min-height:185px}
+.guidance-card span{font:9px 'DM Mono';letter-spacing:.1em;color:#b85d6b}
+.guidance-card h3{font:600 20px Manrope;letter-spacing:-.03em;margin:22px 0 9px}
+.guidance-card p{font-size:12px;line-height:1.8;color:#657381;margin:0}
+.guidance-soft{background:#e7ecee}
+.guidance-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:34px}
+.guidance-step{border-top:2px solid #b85d6b;padding-top:18px}
+.guidance-step b{font:9px 'DM Mono';letter-spacing:.1em;color:#b85d6b}
+.guidance-step h3{font:600 18px Manrope;margin:15px 0 8px}
+.guidance-step p{font-size:12px;line-height:1.8;color:#657381;margin:0}
+.guidance-boundary{background:#172333;color:#f7f8f8;padding:32px;margin-top:36px}
+.guidance-boundary h3{font:600 21px Manrope;margin:0 0 12px}
+.guidance-boundary p,.guidance-boundary li{font-size:12px;line-height:1.85;color:#c2cbd3}
+.guidance-boundary ul{padding-left:20px;margin:12px 0 0}
+.guidance-contact{background:#f1f0eb}
+.guidance-contact-panel{background:#fff;border:1px solid #d7d9d6;padding:34px;max-width:760px;margin-top:28px}
+.guidance-contact-panel p{font-size:13px;line-height:1.8;color:#657381}
+.guidance-contact-panel .button{display:inline-flex;margin-top:12px}
+.guidance-disclaimer{font-size:10px;line-height:1.8;color:#77838d;margin-top:25px}
+.guidance-breadcrumb{font:9px 'DM Mono';letter-spacing:.1em;color:#91a1b0}
+.guidance-breadcrumb a{color:inherit}
+@media(max-width:720px){.guidance-hero{padding:70px 24px 55px}.guidance-wrap{padding:52px 22px}.guidance-intro{grid-template-columns:1fr;gap:22px}.guidance-grid,.guidance-steps{grid-template-columns:1fr}.guidance-card{min-height:0;padding:23px}.guidance-contact-panel{padding:25px 21px}}
