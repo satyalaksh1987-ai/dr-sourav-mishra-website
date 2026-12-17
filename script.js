@@ -46,7 +46,7 @@ assistantForm?.addEventListener('submit',async e=>{e.preventDefault();const mess
 // Reading progress and lightweight article actions on long-form essay pages.
 const articleBody=document.querySelector('.article-content');
 if(articleBody){
- const progress=document.createElement('div');progress.className='reading-progress';progress.setAttribute('aria-hidden','true');progress.innerHTML='<span></span>';document.body.prepend(progress);
+ const progress=document.querySelector('.reading-progress')||document.createElement('div');progress.className='reading-progress';progress.setAttribute('aria-hidden','true');if(!progress.firstElementChild)progress.innerHTML='<span></span>';if(!progress.isConnected)document.body.prepend(progress);
  const progressFill=progress.firstElementChild;
  const updateProgress=()=>{const top=articleBody.getBoundingClientRect().top+window.scrollY;const total=articleBody.scrollHeight-window.innerHeight;const value=total>0?Math.min(100,Math.max(0,((window.scrollY-top)/total)*100)):0;progressFill.style.width=value+'%'};
  window.addEventListener('scroll',updateProgress,{passive:true});window.addEventListener('resize',updateProgress);updateProgress();
