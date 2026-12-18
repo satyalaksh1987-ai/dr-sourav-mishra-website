@@ -221,3 +221,21 @@
 .guidance-payment-note{border-top:1px solid #d7d9d6;padding-top:20px;margin-top:22px}
 .guidance-payment-note strong{font:600 14px Manrope;color:#172333}
 .guidance-payment-note p{font-size:12px;line-height:1.8;color:#657381}
+
+
+/* Dedicated online support and mental well-being section */
+.online-presence{background:#e9edf0}
+.online-presence-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.75fr);gap:clamp(36px,8vw,110px);align-items:center;margin:64px auto 0;max-width:1200px}
+.online-presence-copy h2{font:600 clamp(40px,5vw,64px)/1.06 Manrope,sans-serif;letter-spacing:-.065em;margin:18px 0 24px;color:#172333}
+.online-presence-copy h2 em{font:400 1em Georgia,serif;color:#b85d6b}
+.online-presence-copy>p:not(.eyebrow){font-size:14px;line-height:1.9;color:#536271;max-width:680px;margin:0 0 17px}
+.online-presence-copy .online-presence-boundary{font-size:11px!important;line-height:1.8!important;color:#687581!important;border-left:2px solid #b85d6b;padding-left:15px;margin-top:24px!important}
+.online-presence-panel{background:#172333;color:#f7f8f8;padding:clamp(26px,4vw,38px);border:1px solid #405366}
+.online-presence-panel h3{font:600 clamp(22px,2.5vw,29px)/1.2 Manrope,sans-serif;letter-spacing:-.04em;margin:20px 0 12px}
+.online-presence-panel>p{font-size:12px;line-height:1.8;color:#c2cbd3;margin:8px 0}
+.online-presence-links{border-top:1px solid #405366;margin-top:25px}
+.online-presence-links a{display:flex;flex-direction:column;gap:7px;padding:17px 0;border-bottom:1px solid #405366;color:#f7f8f8;text-decoration:none}
+.online-presence-links a span{font:8px 'DM Mono',monospace;letter-spacing:.12em;color:#d98a94}
+.online-presence-links a strong{font:600 13px Manrope}
+.online-presence-links a:hover strong{color:#e58b94}
+@media(max-width:760px){.online-presence-layout{grid-template-columns:1fr;gap:32px;margin-top:42px}.online-presence-copy h2{font-size:46px}.online-presence-panel{padding:25px}}
