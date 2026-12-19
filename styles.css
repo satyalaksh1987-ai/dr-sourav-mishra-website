@@ -357,3 +357,7 @@ body{background:#f7f0df;background-image:radial-gradient(ellipse at 8% 5%,rgba(1
 @media(max-width:900px){.home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:-18px}.home-shortcuts a:last-child{grid-column:1/-1}}
 @media(max-width:620px){.wordmark small{font-size:9px}.home-shortcuts{grid-template-columns:1fr 1fr;padding:0 14px;gap:8px}.home-shortcuts a{min-height:100px;padding:14px 12px;column-gap:9px}.home-shortcuts a:last-child{grid-column:1/-1}.home-shortcuts strong{font-size:14px}.home-shortcuts small{font-size:10px}.shortcut-icon{font-size:25px}}
 @media(prefers-reduced-motion:reduce){.home-shortcuts a{transition:none}}
+
+
+/* Compact author portrait in the top-left identity block */
+.wordmark{gap:11px;min-width:0}.wordmark .header-portrait{display:block;width:42px;height:42px;flex:0 0 42px;object-fit:cover;object-position:center 22%;border-radius:5px;border:1px solid rgba(16,59,39,.28);box-shadow:0 2px 7px rgba(12,42,25,.12)}.wordmark>span:last-child{min-width:0}.wordmark strong{white-space:nowrap}@media(max-width:520px){.wordmark{gap:8px}.wordmark .header-portrait{width:36px;height:36px;flex-basis:36px}.wordmark strong{font-size:18px}.wordmark small{font-size:8px;white-space:normal;line-height:1.2;max-width:185px}}
