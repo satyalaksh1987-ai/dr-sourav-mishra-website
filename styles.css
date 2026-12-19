@@ -239,3 +239,105 @@
 .online-presence-links a strong{font:600 13px Manrope}
 .online-presence-links a:hover strong{color:#e58b94}
 @media(max-width:760px){.online-presence-layout{grid-template-columns:1fr;gap:32px;margin-top:42px}.online-presence-copy h2{font-size:46px}.online-presence-panel{padding:25px}}
+
+
+/* Subtle editorial background refresh: preserve all existing content and layout. */
+:root{color-scheme:light}
+body{
+  background-color:#f4f2ed;
+  background-image:
+    radial-gradient(ellipse at 8% 8%,rgba(184,93,107,.055),transparent 34rem),
+    radial-gradient(ellipse at 92% 42%,rgba(91,117,129,.07),transparent 38rem),
+    linear-gradient(180deg,#f7f6f2 0%,#f0f1ef 52%,#f5f2ed 100%);
+  background-attachment:fixed;
+}
+.grain{opacity:.075;mix-blend-mode:multiply}
+.topbar{
+  background:rgba(248,247,243,.92);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom-color:rgba(120,133,143,.22);
+}
+.hero,.writing,.support,.newsletter{
+  background-color:#172333;
+  background-image:
+    radial-gradient(ellipse at 78% 20%,rgba(102,128,145,.24),transparent 34rem),
+    radial-gradient(ellipse at 12% 100%,rgba(184,93,107,.12),transparent 30rem),
+    linear-gradient(135deg,#172333 0%,#1c2b3c 55%,#172333 100%);
+}
+.hero::before,.writing::before,.support::before,.newsletter::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.16;
+  background-image:
+    linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:linear-gradient(135deg,black,transparent 72%);
+}
+.hero,.writing,.support,.newsletter{position:relative;isolation:isolate}
+.hero>* ,.writing>* ,.support>* ,.newsletter>*{position:relative;z-index:1}
+.intro,.background{
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(184,93,107,.055),transparent 32rem),
+    linear-gradient(145deg,#f8f7f3 0%,#f1f1ed 100%);
+}
+.research,.contact,.online-presence,.sociology-corner,.collaborate{
+  background:
+    radial-gradient(ellipse at 0% 100%,rgba(91,117,129,.08),transparent 35rem),
+    linear-gradient(135deg,#e9edef 0%,#e4e9e9 100%);
+}
+.resources,.reader-tools{
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(184,93,107,.065),transparent 34rem),
+    linear-gradient(135deg,#f4f1eb 0%,#eeeee9 100%);
+}
+.section-pad{position:relative}
+.topic,.resource-card,.library-item,.collab-grid article{
+  background-color:rgba(255,255,255,.22);
+}
+.topic:hover,.resource-card:hover{background-color:rgba(255,255,255,.76)}
+.smart-search-panel,.newsletter-form,.support-panel{
+  box-shadow:0 22px 65px rgba(23,35,51,.075);
+}
+.close-hero,.guidance-hero{
+  background:
+    radial-gradient(ellipse at 82% 12%,rgba(102,128,145,.25),transparent 34rem),
+    radial-gradient(ellipse at 8% 100%,rgba(184,93,107,.13),transparent 28rem),
+    linear-gradient(135deg,#172333 0%,#1c2b3c 58%,#172333 100%);
+  position:relative;
+  overflow:hidden;
+}
+.close-hero::after,.guidance-hero::after{
+  content:"";
+  position:absolute;
+  width:420px;height:420px;
+  right:-170px;bottom:-270px;
+  border:1px solid rgba(226,235,239,.14);
+  border-radius:50%;
+  box-shadow:0 0 0 42px rgba(226,235,239,.025),0 0 0 84px rgba(226,235,239,.02);
+  pointer-events:none;
+}
+.close-hero>* ,.guidance-hero>*{position:relative;z-index:1}
+.close-wrap,.guidance-wrap{
+  background:
+    radial-gradient(ellipse at 0% 0%,rgba(184,93,107,.04),transparent 30rem),
+    linear-gradient(180deg,#f8f7f3 0%,#f1f1ed 100%);
+}
+.close-article{position:relative}
+.close-article::before{
+  content:"";
+  position:absolute;
+  left:-34px;top:0;bottom:0;
+  width:1px;
+  background:linear-gradient(180deg,transparent,rgba(184,93,107,.3) 12%,rgba(184,93,107,.12) 88%,transparent);
+}
+@media(max-width:800px){
+  .close-article::before{left:-12px}
+  body{background-attachment:scroll}
+}
+@media(prefers-reduced-motion:reduce){
+  .topbar{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
