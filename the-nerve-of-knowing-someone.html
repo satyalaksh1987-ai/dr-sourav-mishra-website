@@ -69,8 +69,11 @@ html,body{background:#fff}
 .pdf-stage{width:min(100%,1100px);margin:24px auto 60px;padding:0 16px}
 .pdf-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 auto 14px}
 .pdf-actions a{display:inline-block;padding:12px 18px;background:#762637;color:#fff;text-decoration:none;font:500 12px 'DM Mono',monospace;letter-spacing:.04em}
-.pdf-frame{display:block;width:100%;height:calc(100vh - 150px);min-height:720px;border:1px solid #d8d0c4;background:#fff}
-@media(max-width:760px){.pdf-stage{padding:0;margin:0 auto 30px}.pdf-frame{height:78vh;min-height:620px;border-left:0;border-right:0}.pdf-actions{padding:14px}}
+.pdf-pages{width:min(100%,850px);margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.pdf-page{display:block;width:100%;height:auto;background:#fff;box-shadow:0 3px 18px rgba(38,28,24,.12)}
+.pdf-status{text-align:center;padding:24px 12px;color:#776d61;font:13px 'DM Mono',monospace}
+.pdf-actions{padding:14px}
+@media(max-width:760px){.pdf-stage{padding:0;margin:0 auto 30px}.pdf-pages{gap:10px}.pdf-page{box-shadow:none;border-bottom:1px solid #d8d0c4}.pdf-actions{padding:14px 10px}}
 </style></head>
 <body>
 <header class="topbar"><a class="wordmark" href="index.html#home"><span class="monogram">SM</span><span>DR. SOURAV MISHRA</span></a><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="nav"><a href="index.html#about">About</a><a href="index.html#research">Research</a><a href="index.html#writing">Writing</a><a href="close-to-my-heart.html">Close to my heart</a><a href="index.html#contact" class="nav-contact">Contact ↗</a></nav></header>
@@ -80,6 +83,42 @@ html,body{background:#fff}
 <a href="nerve-optimized.pdf" target="_blank" rel="noopener">OPEN FULL PDF</a>
 <a href="nerve-optimized.pdf" download>DOWNLOAD PDF</a>
 </div>
-<iframe class="pdf-frame" src="nerve-optimized.pdf#view=FitH" title="THE NERVE OF KNOWING SOMEONE by Dr. Sourav Mishra"></iframe>
+<div id="pdf-status" class="pdf-status" role="status">Preparing the original eight-page edition…</div>
+<div id="pdf-pages" class="pdf-pages" aria-label="Original PDF pages"></div>
+<noscript><p class="pdf-status">JavaScript is required for the in-page reader. Use Open Full PDF or Download PDF above.</p></noscript>
 </section>
-</main><script src="script.js" defer></script></body></html>
+</main>
+<script src="script.js" defer></script>
+<script type="module">
+import * as pdfjsLib from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs';
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+const status=document.getElementById('pdf-status');
+const pages=document.getElementById('pdf-pages');
+try{
+ const pdf=await pdfjsLib.getDocument('nerve-optimized.pdf').promise;
+ status.textContent='Loading '+pdf.numPages+' original pages…';
+ for(let n=1;n<=pdf.numPages;n++){
+  const page=await pdf.getPage(n);
+  const base=page.getViewport({scale:1});
+  const width=Math.min(pages.clientWidth||window.innerWidth,1100);
+  const scale=width/base.width;
+  const viewport=page.getViewport({scale});
+  const ratio=Math.min(window.devicePixelRatio||1,2);
+  const canvas=document.createElement('canvas');
+  canvas.className='pdf-page';
+  canvas.setAttribute('aria-label','Page '+n+' of '+pdf.numPages);
+  canvas.width=Math.floor(viewport.width*ratio);
+  canvas.height=Math.floor(viewport.height*ratio);
+  canvas.style.width=viewport.width+'px';
+  canvas.style.height=viewport.height+'px';
+  pages.appendChild(canvas);
+  const ctx=canvas.getContext('2d',{alpha:false});
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  await page.render({canvasContext:ctx,viewport}).promise;
+ }
+ status.remove();
+}catch(error){
+ status.textContent='The in-page reader could not load. Use Open Full PDF or Download PDF above.';
+ console.error('PDF viewer error:',error);
+}
+</script></body></html>
