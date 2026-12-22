@@ -373,3 +373,53 @@ body{background:#f7f0df;background-image:radial-gradient(ellipse at 8% 5%,rgba(1
 .contact-social-note{font-size:12px;color:#68736b;margin:14px 0 36px}
 @media(max-width:760px){.contact-links-grid{grid-template-columns:1fr 1fr;gap:10px}.contact-link-card{padding:18px;min-height:132px}.contact-link-card strong{font-size:15px}}
 @media(max-width:440px){.contact-links-grid{grid-template-columns:1fr}}
+
+
+/* Midnight Intellectual identity refresh: editorial serif + sans-serif system. */
+:root{--brand-navy:#101d35;--brand-navy-deep:#091326;--brand-gold:#c6a15b;--brand-gold-light:#e5d2a7;--brand-ivory:#f6f1e7;--brand-ink:#202a39;--brand-muted:#657080}
+body{font-family:"DM Sans",sans-serif;background:var(--brand-ivory);color:var(--brand-ink)}
+.topbar{background:rgba(246,241,231,.96);border-bottom:1px solid rgba(198,161,91,.32)}
+.wordmark,.wordmark strong{color:var(--brand-navy)}
+.wordmark small{color:#5d6470}
+.wordmark .header-portrait{border-color:rgba(198,161,91,.55)}
+.nav{background:var(--brand-navy);color:var(--brand-ivory)}
+.nav a{color:var(--brand-ivory)}
+.nav a:hover,.nav a:focus{color:var(--brand-gold-light)}
+.nav .nav-contact{background:var(--brand-ivory);color:var(--brand-navy);border-color:var(--brand-gold)}
+.hero,.writing,.support,.newsletter,.close-hero,.guidance-hero{background:radial-gradient(ellipse at 78% 12%,rgba(198,161,91,.16),transparent 34rem),linear-gradient(120deg,var(--brand-navy-deep),var(--brand-navy) 58%,#182b49);color:var(--brand-ivory)}
+.hero h1,.intro h2,.research h2,.writing h2,.background h2,.contact h2,.profile-copy h2,.guidance-hero h1,.close-hero h1{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.035em}
+.hero h1 em,.intro h2 em,.research h2 em,.writing h2 em,.background h2 em,.contact h2 em,.profile-copy h2 em,.guidance-hero h1 em,.close-hero h1 em{font-family:"Playfair Display",Georgia,serif;color:var(--brand-gold-light)}
+.hero .eyebrow,.hero-credential-line,.hero-proof,.writing .section-kicker,.support .section-kicker,.newsletter .section-kicker{color:#e1d6c0}
+.hero .dot,.topic-no,.essay-no,.essay-mark,.year,.guidance-hero .eyebrow{color:var(--brand-gold)}
+.hero .dot{background:var(--brand-gold)}
+.hero .button-light{background:var(--brand-ivory);color:var(--brand-navy);border-color:var(--brand-gold)}
+.hero .text-link{color:var(--brand-ivory)}
+.art-core{background:linear-gradient(145deg,#f5ead3,#d9c18c);color:var(--brand-navy)}
+.core-title i{color:#8c6b32}
+.orbit{border-color:rgba(229,210,167,.35)}
+.hero-art{border-color:rgba(229,210,167,.25)}
+.hero-bottom{border-color:rgba(229,210,167,.28);color:#c7c0b2}
+.hero-bottom b,.art-cross{color:var(--brand-gold)}
+.intro,.background,.resources,.reader-tools,.close-wrap,.guidance-wrap{background:linear-gradient(145deg,#fbf8f1,#f0e9dc)}
+.research,.contact,.online-presence,.sociology-corner,.collaborate{background:linear-gradient(135deg,#e9e8e3,#e2e4e5)}
+.writing,.support,.newsletter{background:linear-gradient(125deg,var(--brand-navy-deep),var(--brand-navy) 60%,#182b49);color:var(--brand-ivory)}
+.writing h2,.support h2,.newsletter h2{color:var(--brand-ivory)}
+.writing h2 em,.support h2 em,.newsletter h2 em{color:var(--brand-gold-light)}
+.section-kicker .line{background:rgba(198,161,91,.55)}
+.section-kicker{color:#6b6252}
+.topic,.resource-card,.library-item,.collab-grid article{background:rgba(255,252,246,.7);border-color:rgba(16,29,53,.14)}
+.topic:hover,.resource-card:hover{background:#fffdf8}
+.profile-photo-wrap{background:#eee5d5;border-color:rgba(198,161,91,.4)}
+.profile-photo-caption{color:var(--brand-navy)}
+.profile-credentials{color:#6c604d}
+.profile-subheading{font-family:"Playfair Display",Georgia,serif}
+.button,.support-panel a,.newsletter-form button{background:var(--brand-navy);color:var(--brand-ivory);border-color:var(--brand-gold)}
+.button:hover,.support-panel a:hover{background:#20385d}
+.newsletter-form,.support-panel,.online-presence-panel{background:var(--brand-navy);border-color:rgba(198,161,91,.5);color:var(--brand-ivory)}
+.newsletter-form p,.support-panel p,.online-presence-panel p{color:#ded7c9}
+.newsletter-form input{background:#fffaf0;color:var(--brand-ink);border-color:#c9b98f}
+.reader-assistant .assistant-launcher{background:var(--brand-navy);color:var(--brand-ivory)}
+.reader-assistant .assistant-launcher span:first-child{color:var(--brand-gold-light)}
+.guidance-hero h1 em,.close-hero h1 em{color:var(--brand-gold-light)}
+.guidance-hero .eyebrow,.close-hero .eyebrow{color:var(--brand-gold-light)}
+@media(max-width:800px){.nav{background:var(--brand-navy)}}
