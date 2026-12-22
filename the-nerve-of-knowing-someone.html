@@ -67,25 +67,21 @@ html,body{background:#fff}
 }
 
 .pdf-stage{width:min(100%,1100px);margin:24px auto 60px;padding:0 16px}
-.pdf-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 auto 14px}
-.pdf-actions a{display:inline-block;padding:12px 18px;background:#762637;color:#fff;text-decoration:none;font:500 12px 'DM Mono',monospace;letter-spacing:.04em}
+
+
 .pdf-pages{width:min(100%,850px);margin:0 auto;display:flex;flex-direction:column;gap:18px}
 .pdf-page{display:block;width:100%;height:auto;background:#fff;box-shadow:0 3px 18px rgba(38,28,24,.12)}
 .pdf-status{text-align:center;padding:24px 12px;color:#776d61;font:13px 'DM Mono',monospace}
-.pdf-actions{padding:14px}
-@media(max-width:760px){.pdf-stage{padding:0;margin:0 auto 30px}.pdf-pages{gap:10px}.pdf-page{box-shadow:none;border-bottom:1px solid #d8d0c4}.pdf-actions{padding:14px 10px}}
+
+@media(max-width:760px){.pdf-stage{padding:0;margin:0 auto 30px}.pdf-pages{gap:10px}.pdf-page{box-shadow:none;border-bottom:1px solid #d8d0c4}}
 </style></head>
 <body>
 <header class="topbar"><a class="wordmark" href="index.html#home"><span class="monogram">SM</span><span>DR. SOURAV MISHRA</span></a><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="nav"><a href="index.html#about">About</a><a href="index.html#research">Research</a><a href="index.html#writing">Writing</a><a href="close-to-my-heart.html">Close to my heart</a><a href="index.html#contact" class="nav-contact">Contact ↗</a></nav></header>
 <main>
 <section class="pdf-stage" aria-label="The Nerve of Knowing Someone, approved PDF edition">
-<div class="pdf-actions">
-<a href="nerve-optimized.pdf" target="_blank" rel="noopener">OPEN FULL PDF</a>
-<a href="nerve-optimized.pdf" download>DOWNLOAD PDF</a>
-</div>
 <div id="pdf-status" class="pdf-status" role="status">Preparing the original eight-page edition…</div>
 <div id="pdf-pages" class="pdf-pages" aria-label="Original PDF pages"></div>
-<noscript><p class="pdf-status">JavaScript is required for the in-page reader. Use Open Full PDF or Download PDF above.</p></noscript>
+<noscript><p class="pdf-status">JavaScript is required for the in-page reader. Refresh the page and try again.</p></noscript>
 </section>
 </main>
 <script src="script.js" defer></script>
@@ -118,7 +114,7 @@ try{
  }
  status.remove();
 }catch(error){
- status.textContent='The in-page reader could not load. Use Open Full PDF or Download PDF above.';
+ status.textContent='The in-page reader could not load. Refresh the page and try again.';
  console.error('PDF viewer error:',error);
 }
 </script></body></html>
