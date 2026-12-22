@@ -373,3 +373,29 @@ body{background:#f7f0df;background-image:radial-gradient(ellipse at 8% 5%,rgba(1
 .contact-social-note{font-size:12px;color:#68736b;margin:14px 0 36px}
 @media(max-width:760px){.contact-links-grid{grid-template-columns:1fr 1fr;gap:10px}.contact-link-card{padding:18px;min-height:132px}.contact-link-card strong{font-size:15px}}
 @media(max-width:440px){.contact-links-grid{grid-template-columns:1fr}}
+
+
+/* Visible personal identity: SM monogram and homepage tagline */
+.wordmark{gap:10px}
+.wordmark .monogram{
+  display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;
+  padding:0;border:1px solid rgba(199,154,69,.62);border-radius:50%;
+  background:linear-gradient(145deg,#17472d,#082719);color:#f7f0df;
+  font:600 15px/1 Georgia,serif;letter-spacing:-.08em;
+  box-shadow:inset 0 0 0 2px rgba(247,240,223,.12);
+}
+.wordmark .header-portrait{width:38px;height:38px;flex:0 0 38px}
+.wordmark .wordmark-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.hero-tagline{
+  max-width:560px;margin:15px 0 0;color:#f0d18b;
+  font:italic 500 clamp(16px,1.7vw,20px)/1.5 Georgia,serif;
+  letter-spacing:.005em;
+}
+@media(max-width:520px){
+  .wordmark{gap:7px}
+  .wordmark .monogram{width:32px;height:32px;flex-basis:32px;font-size:13px}
+  .wordmark .header-portrait{width:32px;height:32px;flex-basis:32px}
+  .wordmark strong{font-size:16px}
+  .wordmark small{font-size:7.5px;max-width:150px}
+  .hero-tagline{font-size:16px;line-height:1.4;margin-top:12px}
+}
