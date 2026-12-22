@@ -12,26 +12,24 @@
 :root{--paper:#f7f4ed;--ink:#1c2837;--gold:#b18a50;--muted:#77736c}
 *{box-sizing:border-box}html,body{margin:0;background:#e9e5de;color:var(--ink)}
 .topbar{background:var(--paper);border-bottom:1px solid #d8d0c4}
-.edition-intro{width:min(100%,1050px);margin:30px auto 18px;padding:0 18px;text-align:center}
-.edition-kicker{font:500 9px 'DM Mono',monospace;letter-spacing:.18em;color:#987342;margin:0 0 10px}
-.edition-intro h1{font:600 clamp(32px,5vw,52px)/1.05 'Playfair Display',Georgia,serif;margin:0;color:#1c2837}
-.edition-intro p{font:italic 17px/1.5 'Playfair Display',Georgia,serif;color:#6c6b68;margin:12px 0 0}
+
+
+
+
 .pdf-stage{width:min(100%,1100px);margin:0 auto 55px;padding:0 16px}
-.pdf-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px auto}
-.pdf-actions a{display:inline-block;padding:13px 19px;background:#1c2837;color:#fff;text-decoration:none;font:500 11px 'DM Mono',monospace;letter-spacing:.07em}
-.pdf-actions a.download{background:#a47d43}
+
+
+
 .pdf-pages{width:min(100%,850px);margin:0 auto;display:flex;flex-direction:column;gap:18px}
 .pdf-page{display:block;width:100%;height:auto;background:var(--paper);box-shadow:0 4px 22px rgba(32,26,20,.14)}
 .pdf-status{text-align:center;padding:25px 12px;color:#6c665d;font:12px 'DM Mono',monospace}
 .back-link{display:block;width:max-content;margin:28px auto 0;color:#5e5144;text-decoration:none;font:500 10px 'DM Mono',monospace;letter-spacing:.08em;border:1px solid #c5b9a9;padding:12px 16px}
-@media(max-width:760px){html,body{background:var(--paper)}.edition-intro{margin:22px auto 8px}.pdf-stage{padding:0;margin-bottom:30px}.pdf-pages{gap:9px}.pdf-page{box-shadow:none;border-bottom:1px solid #d8d0c4}.pdf-actions{padding:8px 10px}.pdf-actions a{padding:12px 14px;font-size:10px}}
+@media(max-width:760px){html,body{background:var(--paper)}.pdf-stage{padding:0;margin-bottom:30px}.pdf-pages{gap:9px}.pdf-page{box-shadow:none;border-bottom:1px solid #d8d0c4}.pdf-actions{padding:8px 10px}.pdf-actions a{padding:12px 14px;font-size:10px}}
 </style></head>
 <body>
 <header class="topbar"><a class="wordmark" href="index.html#home"><span class="monogram">SM</span><span>DR. SOURAV MISHRA</span></a><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="nav"><a href="index.html#about">About</a><a href="index.html#research">Research</a><a href="index.html#writing">Writing</a><a href="close-to-my-heart.html">Close to my heart</a><a href="index.html#contact" class="nav-contact">Contact ↗</a></nav></header>
 <main>
-<section class="edition-intro"><p class="edition-kicker">AN ILLUSTRATED EDITORIAL EDITION</p><h1>THE NECESSITY OF FIRE</h1><p>On the Unequal Cost of Keeping a World Beautiful</p></section>
 <section class="pdf-stage" aria-label="The Necessity of Fire, original 13-page PDF edition">
-<div class="pdf-actions"><a href="THE_NECESSITY_OF_FIRE_Illustrated_Premium_Edition_Final_Review.pdf" target="_blank" rel="noopener">OPEN FULL PDF</a><a class="download" href="THE_NECESSITY_OF_FIRE_Illustrated_Premium_Edition_Final_Review.pdf" download>DOWNLOAD PDF</a></div>
 <div id="pdf-status" class="pdf-status" role="status">Preparing the original 13-page edition…</div>
 <div id="pdf-pages" class="pdf-pages" aria-label="Original PDF pages"></div>
 <noscript><p class="pdf-status">JavaScript is required for the in-page reader. Use Open Full PDF or Download PDF above.</p></noscript>
@@ -56,5 +54,5 @@ try{
   await page.render({canvasContext:ctx,viewport}).promise;
  }
  status.remove();
-}catch(error){status.textContent='The in-page reader could not load. Use Open Full PDF or Download PDF above.';console.error('PDF viewer error:',error);}
+}catch(error){status.textContent='The edition could not be displayed. Please refresh the page and try again.';console.error('PDF viewer error:',error);}
 </script></body></html>
