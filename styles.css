@@ -399,3 +399,14 @@ body{background:#f7f0df;background-image:radial-gradient(ellipse at 8% 5%,rgba(1
   .wordmark small{font-size:7.5px;max-width:150px}
   .hero-tagline{font-size:16px;line-height:1.4;margin-top:12px}
 }
+
+
+/* Interlocked SM monogram artwork: preserve the existing wordmark layout. */
+.wordmark img.monogram{
+  display:block;width:40px;height:40px;flex:0 0 40px;
+  object-fit:contain;border:0;border-radius:50%;padding:0;
+  background:transparent;box-shadow:none;
+}
+@media(max-width:520px){
+  .wordmark img.monogram{width:32px;height:32px;flex-basis:32px}
+}
