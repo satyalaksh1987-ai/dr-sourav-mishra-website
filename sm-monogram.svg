@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="title">
+<title id="title">Interlocked SM monogram</title>
+<defs><clipPath id="disc"><circle cx="50" cy="50" r="44"/></clipPath></defs>
+<circle cx="50" cy="50" r="46" fill="#103b27"/>
+<circle cx="50" cy="50" r="43.5" fill="none" stroke="#c79a45" stroke-width="1.25"/>
+<g clip-path="url(#disc)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- M sits behind the S; its central strokes are interrupted at the crossings. -->
+  <path d="M22 70 V31 Q22 27 26 31 L48 57 L72 29 Q77 25 77 32 V70" stroke="#f7f0df" stroke-width="6.2"/>
+  <path d="M28 73 H18 M82 73 H72" stroke="#c79a45" stroke-width="2.1"/>
+  <!-- The S crosses the M and is visually brought to the foreground with a narrow ground-colour keyline. -->
+  <path d="M69 31 C63 24 53 22 43 26 C31 31 31 42 43 47 L58 53 C72 59 69 72 57 77 C46 82 34 78 29 71" stroke="#103b27" stroke-width="11"/>
+  <path d="M69 31 C63 24 53 22 43 26 C31 31 31 42 43 47 L58 53 C72 59 69 72 57 77 C46 82 34 78 29 71" stroke="#d7b66c" stroke-width="5.1"/>
+</g>
+</svg>
