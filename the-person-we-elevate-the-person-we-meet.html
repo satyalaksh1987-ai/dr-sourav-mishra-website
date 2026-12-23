@@ -17,7 +17,7 @@
 :root{--paper:#f7f3e9;--green:#173d32;--deep:#102d26;--gold:#b79a58;--ink:#292a26;--muted:#6e6a60}
 *{box-sizing:border-box}html,body{margin:0;background:#e9e4d9;color:var(--ink)}
 .topbar{background:var(--paper);border-bottom:1px solid #d8cfbd}
-.edition{max-width:980px;margin:42px auto 70px;padding:0 22px}
+.edition{display:block;width:100%;max-width:980px;margin:42px auto 70px;padding:0 22px}
 .cover{min-height:960px;aspect-ratio:210/297;background:var(--deep);color:var(--paper);border:1px solid var(--gold);outline:1px solid #6d805e;outline-offset:-13px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:65px 8% 48px;box-shadow:0 8px 28px #1b241e24;position:relative;overflow:hidden}
 .monogram-mark{font:500 32px Georgia,serif;color:var(--gold);letter-spacing:.12em}
 .cover-kicker{font:500 9px 'DM Mono',monospace;letter-spacing:.2em;color:#d8c69b;margin:25px 0 32px}
@@ -30,7 +30,7 @@
 .cover-art .horizon{position:absolute;left:0;right:0;bottom:29%;height:1px;background:#b79a5870}
 .cover-author{margin-top:auto;font:600 14px 'Playfair Display',serif;color:var(--paper)}
 .cover-role{font:8px 'DM Mono',monospace;letter-spacing:.12em;color:#d9c99f;margin-top:9px}
-.reader-page{background:var(--paper);width:100%;max-width:none;margin:22px auto;padding:70px clamp(26px,8vw,88px);box-shadow:0 5px 22px #28241d16;border:1px solid #e2d9c8;position:relative}
+.edition>.cover,.edition>.reader-page,.edition>.closing-page{display:block!important;width:100%!important;max-width:none!important;min-width:100%!important;float:none!important;clear:both}.reader-page{background:var(--paper);width:100%!important;max-width:none!important;min-width:100%!important;margin:22px 0;padding:70px clamp(26px,8vw,88px);box-shadow:0 5px 22px #28241d16;border:1px solid #e2d9c8;position:relative}
 .reader-page:before{content:"";position:absolute;left:28px;right:28px;top:30px;height:1px;background:#d5c49d}
 .running-head{position:absolute;top:14px;left:clamp(26px,8vw,88px);font:700 7px 'DM Sans',sans-serif;letter-spacing:.12em;color:var(--green)}
 .article-copy{font:400 15px/1.9 'Playfair Display',Georgia,serif;color:var(--ink);text-align:justify}
