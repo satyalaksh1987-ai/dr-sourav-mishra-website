@@ -23,11 +23,8 @@
 .cover-kicker{font:500 9px 'DM Mono',monospace;letter-spacing:.2em;color:#d8c69b;margin:25px 0 32px}
 .cover h1{font:600 clamp(32px,5.1vw,54px)/1.15 'Playfair Display',Georgia,serif;margin:0;color:var(--paper);max-width:720px}
 .cover .subtitle{font:italic 16px/1.7 'Playfair Display',Georgia,serif;color:#e6d9bb;max-width:640px;margin:22px auto 0}
-.cover-art{width:min(76%,570px);height:310px;margin:44px auto 35px;position:relative;border:1px solid var(--gold);background:linear-gradient(145deg,#253f34,#172b25 58%,#4a4635);overflow:hidden}
-.cover-art:before{content:"";position:absolute;width:70%;height:150%;left:15%;top:-22%;border:1px solid #b79a5870;border-radius:50%;transform:rotate(24deg)}
-.cover-art:after{content:"";position:absolute;width:42%;height:140%;left:29%;top:-15%;border:1px solid #b79a5850;border-radius:50%;transform:rotate(-27deg)}
-.cover-art .path{position:absolute;bottom:-3%;left:35%;width:30%;height:70%;background:linear-gradient(180deg,#b79a5810,#b79a5870);clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);opacity:.8}
-.cover-art .horizon{position:absolute;left:0;right:0;bottom:29%;height:1px;background:#b79a5870}
+.cover-art{width:min(72%,450px);aspect-ratio:2/3;height:auto;max-height:500px;margin:30px auto 28px;position:relative;border:1px solid var(--gold);background:#173d32;overflow:hidden;flex:0 1 auto}.cover-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center center}
+
 .cover-author{margin-top:auto;font:600 14px 'Playfair Display',serif;color:var(--paper)}
 .cover-role{font:8px 'DM Mono',monospace;letter-spacing:.12em;color:#d9c99f;margin-top:9px}
 .edition>.cover,.edition>.reader-page,.edition>.closing-page{display:block!important;width:100%!important;max-width:none!important;min-width:100%!important;float:none!important;clear:both}.reader-page{background:var(--paper);width:100%!important;max-width:none!important;min-width:100%!important;margin:22px 0;padding:70px clamp(26px,8vw,88px);box-shadow:0 5px 22px #28241d16;border:1px solid #e2d9c8;position:relative}
@@ -50,7 +47,7 @@
 .closing-page strong{font:600 14px 'Playfair Display',serif}
 .closing-page a{font:8px 'DM Mono',monospace;letter-spacing:.1em;color:#e4d5ad;text-decoration:none;margin-top:12px}
 .back-link{display:block;width:max-content;margin:35px auto 0;color:var(--green);text-decoration:none;font:500 10px 'DM Mono',monospace;letter-spacing:.08em;border:1px solid #b79a58;padding:13px 17px}
-@media(max-width:650px){.edition{margin:14px auto 40px;padding:0 8px}.cover{min-height:760px;padding:52px 7% 36px}.cover-art{height:220px;width:88%;margin:32px auto}.reader-page{padding:58px 24px 45px;margin:12px auto}.reader-page:before{left:18px;right:18px;top:25px}.running-head{left:24px;top:12px;font-size:6px}.article-copy{font-size:14px;line-height:1.82;text-align:left}.article-copy h2{font-size:21px;margin-top:32px}.author-photo{width:160px;height:160px}.closing-page{min-height:650px;padding:70px 9%}}
+@media(max-width:650px){.edition{margin:14px auto 40px;padding:0 8px}.cover{min-height:760px;padding:52px 7% 36px}.cover-art{width:min(72%,360px);height:auto;aspect-ratio:2/3;max-height:390px;margin:26px auto 22px}.reader-page{padding:58px 24px 45px;margin:12px auto}.reader-page:before{left:18px;right:18px;top:25px}.running-head{left:24px;top:12px;font-size:6px}.article-copy{font-size:14px;line-height:1.82;text-align:left}.article-copy h2{font-size:21px;margin-top:32px}.author-photo{width:160px;height:160px}.closing-page{min-height:650px;padding:70px 9%}}
 @media print{html,body{background:#fff}.topbar,.back-link{display:none}.edition{max-width:none;margin:0;padding:0}.cover,.reader-page,.closing-page{box-shadow:none;break-after:page;max-width:none;margin:0;border:0}.reader-page{padding:25mm 25mm}}
 </style></head>
 <body>
@@ -59,7 +56,7 @@
 <section class="cover"><div class="monogram-mark">S M</div><div class="cover-kicker">A PERSONAL REFLECTION</div>
 <h1>The Person We Elevate,<br>the Person We Meet</h1>
 <p class="subtitle">A Personal Reflection on Attachment, Expectations,<br>and the Unfinished Meaning of Relationships</p>
-<div class="cover-art" aria-hidden="true"><div class="path"></div><div class="horizon"></div></div>
+<div class="cover-art"><img class="cover-photo" src="https://d2jqrm6oza8nb6.cloudfront.net/datasets/fb03d5c7-8c06-4614-9c2f-f41c2ffeabff.png?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiOTdjMmQ3MjUxMGZhZGExZiIsImJ1Y2tldCI6InJ1bndheS1kYXRhc2V0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5ODE2Mzg3N30.fFjAD5sYy1X-x5jOKk-MFE0e-lcdwO0gXOYzJ_iFgRc" alt="A quiet campus walkway, with a man seated in the foreground and a woman in the distance" fetchpriority="high"></div>
 <div class="cover-author">Dr. Sourav Mishra</div><div class="cover-role">PhD IN SOCIOLOGY &nbsp; | &nbsp; WRITER &amp; RESEARCHER</div></section>
 <section class="reader-page"><div class="running-head">THE PERSON WE ELEVATE, THE PERSON WE MEET</div><article class="article-copy"><p>Some people we meet twice in our lives. The first time, they are simply part of our environment. The second time, something about the meeting makes us see them in another light.</p>
 <p>I knew her as a classmate in the twelfth standard. We parted ways after school and didn’t see each other again until 2013, at North Campus, almost ten years later.</p>
