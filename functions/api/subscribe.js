@@ -29,7 +29,7 @@ export async function onRequest(context) {
   }
 
   const email = String(body?.email || "").trim().toLowerCase();
-  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || email.length > 254) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
     return json({ error: "Please enter a valid email address." }, 400);
   }
 
