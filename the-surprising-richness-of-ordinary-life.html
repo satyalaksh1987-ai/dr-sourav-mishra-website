@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
-.reading-page{min-height:100vh;background:#f6f2e9;color:#27342f}.reading-intro{background:radial-gradient(ellipse at 80% 30%,rgba(180,145,83,.22),transparent 35%),linear-gradient(135deg,#142b28,#29483b 62%,#4b4932);color:#f7f3e9;padding:46px 6vw 36px;border-bottom:1px solid #b49353}.reading-inner{max-width:1100px;margin:auto}.reading-kicker{font:500 9px 'DM Mono',monospace;letter-spacing:.18em;color:#d8bd83}.reading-intro h1{font:600 clamp(30px,5vw,54px)/1.08 Manrope,sans-serif;letter-spacing:-.055em;margin:16px 0 10px}.reading-subtitle{font:400 clamp(16px,2vw,21px)/1.5 'Playfair Display',Georgia,serif;color:#e8e0d1;margin:0}.reading-byline{font:9px/2 'DM Mono',monospace;letter-spacing:.13em;color:#d8cfbd;margin-top:17px}.reading-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.reading-actions a{display:inline-block;padding:12px 16px;border:1px solid #c9b27e;color:#f7f3e9;text-decoration:none;font:500 9px 'DM Mono',monospace;letter-spacing:.1em}.reading-actions a.primary{background:#d8bd83;color:#172b28}.reading-actions a:hover{opacity:.85}.pdf-stage{max-width:1180px;margin:0 auto;padding:28px 4vw 64px}.pdf-frame{display:block;width:100%;height:calc(100vh - 100px);min-height:760px;border:1px solid #c9bea9;background:#ddd8ce;box-shadow:0 14px 42px rgba(32,42,34,.16)}.pdf-fallback{text-align:center;padding:14px;color:#59645b;font:13px 'DM Sans',sans-serif}.pdf-fallback a{color:#315b49}@media(max-width:650px){.reading-intro{padding:38px 6vw 30px}.pdf-stage{padding:14px 0 35px}.pdf-frame{height:78vh;min-height:560px;border-left:0;border-right:0}.reading-actions a{font-size:8px}}
+.reading-page{min-height:100vh;background:#f6f2e9;color:#27342f}.reading-intro{background:radial-gradient(ellipse at 80% 30%,rgba(180,145,83,.22),transparent 35%),linear-gradient(135deg,#142b28,#29483b 62%,#4b4932);color:#f7f3e9;padding:46px 6vw 36px;border-bottom:1px solid #b49353}.reading-inner{max-width:1100px;margin:auto}.reading-kicker{font:500 9px 'DM Mono',monospace;letter-spacing:.18em;color:#d8bd83}.reading-intro h1{font:600 clamp(30px,5vw,54px)/1.08 Manrope,sans-serif;letter-spacing:-.055em;margin:16px 0 10px}.reading-subtitle{font:400 clamp(16px,2vw,21px)/1.5 'Playfair Display',Georgia,serif;color:#e8e0d1;margin:0}.reading-byline{font:9px/2 'DM Mono',monospace;letter-spacing:.13em;color:#d8cfbd;margin-top:17px}.reading-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.reading-actions a{display:inline-block;padding:12px 16px;border:1px solid #c9b27e;color:#f7f3e9;text-decoration:none;font:500 9px 'DM Mono',monospace;letter-spacing:.1em}.reading-actions a.primary{background:#d8bd83;color:#172b28}.reading-actions a:hover{opacity:.85}.pdf-stage{max-width:1000px;margin:0 auto;padding:28px 4vw 64px}.pdf-status{text-align:center;padding:18px;color:#59645b;font:13px 'DM Sans',sans-serif}.pdf-page{margin:0 auto 22px;background:#fff;box-shadow:0 10px 30px rgba(32,42,34,.14);max-width:100%;min-height:180px}.pdf-page canvas{display:block;width:100%;height:auto}.pdf-error{padding:22px;background:#fff4e5;border:1px solid #d8bd83;color:#493b25;font:14px/1.7 'DM Sans',sans-serif;text-align:center}.pdf-error a{color:#315b49;font-weight:700}.reading-actions a:focus-visible{outline:3px solid #d8bd83;outline-offset:3px}@media(max-width:650px){.reading-intro{padding:38px 6vw 30px}.pdf-stage{padding:14px 10px 35px}.reading-actions a{font-size:8px;flex:1 1 100%;text-align:center}.pdf-page{margin-bottom:14px}}
 </style>
 </head>
 <body class="reading-page">
@@ -37,10 +37,69 @@
 <div class="reading-actions"><a class="primary" href="surprising_richness_ordinary_life_designer_edition_revised.pdf" target="_blank" rel="noopener">OPEN FULL PDF ↗</a><a href="surprising_richness_ordinary_life_designer_edition_revised.pdf" download>DOWNLOAD PDF ↓</a><a href="close-to-my-heart.html">BACK TO PERSONAL REFLECTIONS</a></div>
 </div></section>
 <section class="pdf-stage" aria-label="Complete essay PDF">
-<iframe class="pdf-frame" src="surprising_richness_ordinary_life_designer_edition_revised.pdf#view=FitH" title="The Surprising Richness of Ordinary Life, complete 11-page designer edition" loading="eager"></iframe>
-<p class="pdf-fallback">If the document does not appear in your browser, use <a href="surprising_richness_ordinary_life_designer_edition_revised.pdf" target="_blank" rel="noopener">Open the complete PDF</a>.</p>
+<p class="pdf-status" id="pdf-status" role="status">Preparing your complete designer edition…</p>
+<div id="pdf-reader" aria-live="polite"></div>
+<noscript><p class="pdf-error">JavaScript is required for the in-page reader. <a href="surprising_richness_ordinary_life_designer_edition_revised.pdf">Open the complete PDF</a>.</p></noscript>
 </section>
 </main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  const file='surprising_richness_ordinary_life_designer_edition_revised.pdf';
+  const status=document.getElementById('pdf-status');
+  const reader=document.getElementById('pdf-reader');
+  function showError(){
+    status.hidden=true;
+    reader.innerHTML='<div class="pdf-error">The in-page reader could not load the document in this browser. You can still <a href="'+file+'" target="_blank" rel="noopener">open the original PDF</a> or use the Download PDF button above.</div>';
+  }
+  function renderPage(pdf,num,host){
+    return pdf.getPage(num).then(function(page){
+      const base=page.getViewport({scale:1});
+      const width=Math.max(280,Math.min(reader.clientWidth-8,1100));
+      const scale=width/base.width;
+      const viewport=page.getViewport({scale:scale});
+      const ratio=Math.min(window.devicePixelRatio||1,1.6);
+      const canvas=document.createElement('canvas');
+      const context=canvas.getContext('2d',{alpha:false});
+      canvas.width=Math.floor(viewport.width*ratio);
+      canvas.height=Math.floor(viewport.height*ratio);
+      canvas.style.width=viewport.width+'px';
+      canvas.style.height=viewport.height+'px';
+      host.appendChild(canvas);
+      return page.render({canvasContext:context,viewport:viewport,transform:ratio===1?null:[ratio,0,0,ratio,0,0]}).promise;
+    });
+  }
+  function start(){
+    if(!window.pdfjsLib){showError();return;}
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    window.pdfjsLib.getDocument({url:file}).promise.then(function(pdf){
+      status.textContent='Complete edition · '+pdf.numPages+' pages';
+      const jobs=[];
+      for(let n=1;n<=pdf.numPages;n++){
+        const section=document.createElement('section');
+        section.className='pdf-page';
+        section.setAttribute('aria-label','Page '+n+' of '+pdf.numPages);
+        reader.appendChild(section);
+        jobs.push({page:n,host:section,done:false});
+      }
+      if('IntersectionObserver' in window){
+        const observer=new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if(entry.isIntersecting){
+              const job=jobs.find(function(x){return x.host===entry.target;});
+              if(job&&!job.done){job.done=true;observer.unobserve(job.host);renderPage(pdf,job.page,job.host).catch(showError);}
+            }
+          });
+        },{rootMargin:'500px 0px'});
+        jobs.forEach(function(job){observer.observe(job.host);});
+      }else{
+        jobs.reduce(function(chain,job){return chain.then(function(){return renderPage(pdf,job.page,job.host);});},Promise.resolve()).catch(showError);
+      }
+    }).catch(showError);
+  }
+  start();
+});
+</script>
 <script src="script.js" defer></script>
 </body>
 </html>
