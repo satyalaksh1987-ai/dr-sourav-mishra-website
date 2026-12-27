@@ -34,12 +34,12 @@
 <h1>THE SURPRISING RICHNESS OF ORDINARY LIFE</h1>
 <p class="reading-subtitle">Everyday Happiness, Social Connectedness, and the Living Experience</p>
 <p class="reading-byline">DR. SOURAV MISHRA · PhD IN SOCIOLOGY · INDEPENDENT WRITER</p>
-<div class="reading-actions"><a class="primary" href="surprising_richness_ordinary_life_designer_edition_revised.pdf" target="_blank" rel="noopener">OPEN FULL PDF ↗</a><a href="surprising_richness_ordinary_life_designer_edition_revised.pdf" download>DOWNLOAD PDF ↓</a><a href="close-to-my-heart.html">BACK TO PERSONAL REFLECTIONS</a></div>
+<div class="reading-actions"><a href="close-to-my-heart.html">BACK TO PERSONAL REFLECTIONS</a></div>
 </div></section>
 <section class="pdf-stage" aria-label="Complete essay PDF">
 <p class="pdf-status" id="pdf-status" role="status">Preparing your complete designer edition…</p>
 <div id="pdf-reader" aria-live="polite"></div>
-<noscript><p class="pdf-error">JavaScript is required for the in-page reader. <a href="surprising_richness_ordinary_life_designer_edition_revised.pdf">Open the complete PDF</a>.</p></noscript>
+<noscript><p class="pdf-error">JavaScript is required to display this read-only article. Please enable JavaScript in your browser.</p></noscript>
 </section>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded',function(){
   const reader=document.getElementById('pdf-reader');
   function showError(){
     status.hidden=true;
-    reader.innerHTML='<div class="pdf-error">The in-page reader could not load the document in this browser. You can still <a href="'+file+'" target="_blank" rel="noopener">open the original PDF</a> or use the Download PDF button above.</div>';
+    reader.innerHTML='<div class="pdf-error">The reading view could not load this time. Please refresh the page or try again in your browser.</div>';
   }
   function renderPage(pdf,num,host){
     return pdf.getPage(num).then(function(page){
