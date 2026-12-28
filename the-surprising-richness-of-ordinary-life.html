@@ -48,7 +48,6 @@ document.addEventListener('DOMContentLoaded',function(){
   const file='surprising_richness_ordinary_life_designer_edition_revised.pdf';
   const status=document.getElementById('pdf-status');
   const reader=document.getElementById('pdf-reader');
-  const level=document.getElementById('zoom-level');
   let zoom=1,pdfDoc=null,jobs=[],renderToken=0,resizeTimer=null;
   function showError(){
     status.hidden=true;
