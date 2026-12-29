@@ -7,7 +7,7 @@ document.querySelectorAll('.section-kicker,.intro-layout,.research-head,.topic,.
 
 // Searchable catalogue of the essays currently published on this site.
 const articles=[
- {title:'The Better Past',category:'Personal sociology',description:'On nostalgia, autobiographical memory, identity and the emotional experience of time.',topics:'nostalgia memory autobiographical memory past present identity time earlier self longing',url:'the-better-past.html'},
+ {title:'The Better Past',category:'Personal Reflections',description:'On nostalgia, autobiographical memory, identity and the emotional experience of time.',topics:'nostalgia memory autobiographical memory past present identity time earlier self longing',url:'the-better-past.html'},
  {title:'The Virtual Time Machine',category:'Digital sociology',description:'How social media stores, resurfaces and reshapes our memories of the past.',topics:'social media digital memory nostalgia identity technology time',url:'the-virtual-time-machine.html'},
  {title:'The Psychology of Showing Off',category:'Social psychology',description:'A reflection on public self-presentation, perceived superiority and the pursuit of recognition.',topics:'showing off status self presentation recognition validation social comparison',url:'essay-showing-off.html'},
  {title:'When the Bureaucrat Becomes a Celebrity',category:'Public life',description:'Public service, personal branding and the attraction of visibility in the social media age.',topics:'bureaucracy IAS IPS public administration celebrity social media visibility branding',url:'essay-bureaucrat-celebrity.html'},
