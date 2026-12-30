@@ -21,13 +21,13 @@ function decodeEntities(value) {
 
 function meta(html, key, attr = "property") {
   const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const re = new RegExp("<meta\\b(?=[^>]*\\b" + attr + '=["\\']' + escaped + '["\\'])(?=[^>]*\\bcontent=["\\']([^"\\']*)["\\'])[^>]*>', "i");
+  const re = new RegExp("<meta\b(?=[^>]*\b" + attr + '=["\\']' + escaped + '["\\'])(?=[^>]*\bcontent=["\\']([^"\\']*)["\\'])[^>]*>', "i");
   const match = html.match(re);
   return match ? decodeEntities(match[1]) : "";
 }
 
 function titleFrom(html) {
-  return decodeEntities((html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i) || [])[1] || "")
+  return decodeEntities((html.match(/<title[^>]*>([\s\S]*?)<\\/title>/i) || [])[1] || "")
     .replace(/<[^>]+>/g, "").trim();
 }
 
@@ -57,10 +57,10 @@ async function main() {
   const articles = [];
   for (const path of changed) {
     const html = execFileSync("git", ["show", after + ":" + path], { encoding: "utf8", maxBuffer: 5 * 1024 * 1024 });
-    if (!/<meta\\s+property=["']og:type["']\\s+content=["']article["']/i.test(html) &&
-        !/<meta\\s+content=["']article["']\\s+property=["']og:type["']/i.test(html)) continue;
+    if (!/<meta\s+property=["']og:type["']\s+content=["']article["']/i.test(html) &&
+        !/<meta\s+content=["']article["']\s+property=["']og:type["']/i.test(html)) continue;
 
-    const canonical = (html.match(/<link\\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["'][^>]*>/i) || [])[1]
+    const canonical = (html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["'][^>]*>/i) || [])[1]
       || "https://mydrsouravmishra.in/" + path;
     if (!canonical.startsWith("https://mydrsouravmishra.in/")) {
       console.log("Skipping article with unexpected canonical URL: " + path);
