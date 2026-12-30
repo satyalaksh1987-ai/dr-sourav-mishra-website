@@ -1,0 +1,31 @@
+name: Send new article alerts
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: article-alert-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  send-article-alert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Send alert for newly added article pages
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          BREVO_LIST_ID: "3"
+          BREVO_SENDER_EMAIL: "satyalaksh1987@gmail.com"
+          GITHUB_EVENT_BEFORE: ${{ github.event.before }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: node scripts/send-article-alert.js
