@@ -22,7 +22,6 @@ function decodeEntities(value) {
 function meta(html, key, attr = "property") {
   // The metadata keys used here are fixed Open Graph/HTML names.
   const re = new RegExp('<meta\\b[^>]*\\b' + attr + '="' + key + '"[^>]*\\bcontent="([^"]*)"[^>]*>', "i");
-  const re = new RegExp('<meta\\\\b[^>]*\\\\b' + attr + '="' + escaped + '"[^>]*\\\\bcontent="([^"]*)"[^>]*>', "i");
   const match = html.match(re);
   return match ? decodeEntities(match[1]) : "";
 }
