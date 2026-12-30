@@ -20,13 +20,14 @@ function decodeEntities(value) {
 }
 
 function meta(html, key, attr = "property") {
-  const escaped = key.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&");
+  // The metadata keys used here are fixed Open Graph/HTML names.
+  const re = new RegExp('<meta\\b[^>]*\\b' + attr + '="' + key + '"[^>]*\\bcontent="([^"]*)"[^>]*>', "i");
   const re = new RegExp('<meta\\\\b[^>]*\\\\b' + attr + '="' + escaped + '"[^>]*\\\\bcontent="([^"]*)"[^>]*>', "i");
   const match = html.match(re);
   return match ? decodeEntities(match[1]) : "";
 }
 function titleFrom(html) {
-  return decodeEntities((html.match(/<title[^>]*>([\s\S]*?)<\\/title>/i) || [])[1] || "")
+  return decodeEntities((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || "")
     .replace(/<[^>]+>/g, "").trim();
 }
 
